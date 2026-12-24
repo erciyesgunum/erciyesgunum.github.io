@@ -1,0 +1,10 @@
+name: Deneme
+on: workflow_dispatch
+permissions: {}
+jobs:
+  bak:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -sSL -m 60 -A "Mozilla/5.0" -o s.html -w "%{http_code} %{size_download}\n" https://www.kayserierciyes.com.tr/pist-ve-teleferik-bilgisi
+      - run: grep -n -m 3 -B 3 -A 8 "No 1" s.html

@@ -138,7 +138,7 @@ function ciz(){
  $('t-blg').innerHTML=[['Kişi',[D.y&&D.y+' yetişkin',D.c&&D.c+' çocuk'].filter(Boolean).join(', ')||'–'],['Seviye',ad('sev')],['Geliş',ad('ner')]].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
  const ilkAdim={hava:'Havalimanı çıkışındaki otobüslerle şehir merkezine gelin.',otogar:'Otogardan tramvayla şehir merkezine geçin.',sehir:''}[D.ner];
  let u;
- if(!oto)u=`<h3>Kendi aracınızla</h3><p class="big">20 dk</p><p>Şehir merkezinden yaklaşık süre bu. Havalimanından yaklaşık 25, Kapadokya'dan 60 dakika.</p><small>Yola çıkmadan yol durumuna bakın, bağlantısı aşağıda.</small>`;
+ if(!oto)u=`<h3>Kendi aracınızla</h3><p class="big">20 dk</p><p>Şehir merkezinden yaklaşık süre bu. Havalimanından yaklaşık 25 dakika.</p><small>Yola çıkmadan yol durumuna bakın, bağlantısı aşağıda.</small>`;
  else if(hs)u=`<h3>Otobüsle</h3>${ilkAdim?`<p>${ilkAdim}</p>`:''}<p>Kaleönü duraklarından kalkış:</p><div class="sa">${GID.map(x=>`<i>${x}</i>`).join('')}</div><p>Erciyes'ten dönüş (turuncu son sefer):</p><div class="sa">${DON.map((x,i)=>`<i${i==5?' class="son"':''}>${x}</i>`).join('')}</div><small>Hava ve yol durumuna göre değişebilir.</small>`;
  else u=`<h3>Develi minibüsüyle</h3>${ilkAdim?`<p>${ilkAdim}</p>`:''}<p>Erciyes otobüsleri cumartesi ve pazar günleri çalışıyor. ${som?'Yarıyıl tatilinde ek sefer olup olmadığına resmî duyurudan bakın. ':''}Hafta içi 15 dakikada bir kalkan Develi minibüsleriyle gelebilirsiniz.</p><small>Dönüş için 153'ü arayıp yer ayırtmak gerekiyor. Kalkış yerini de buradan sorabilirsiniz.</small>`;
  $('ula').innerHTML=u;

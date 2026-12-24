@@ -48,6 +48,8 @@ input[type=date]{font:600 16px Inter,system-ui,sans-serif;color:var(--ink);backg
 .kp{background:var(--bg);border-radius:20px;padding:20px 22px 22px}.kp header,.kh{all:unset}.kh{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.kh h3{margin:0;font-size:22px}.kh b{font-variant-numeric:tabular-nums;color:var(--soft)}
 .kp p{color:var(--soft);font-size:15px;margin:2px 0 12px}.kp ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
 .kp li{display:grid;grid-template-columns:44px minmax(0,1fr) 68px;align-items:center;gap:10px;font-weight:700}.kp li i{display:block;height:14px;border-radius:7px;min-width:14px}.kp li small{font-size:14px;font-weight:600;color:var(--soft);text-align:right;font-variant-numeric:tabular-nums}
+.kp li.dl{grid-template-columns:36px minmax(0,1fr) 62px 74px;gap:8px}.kp li em{font-style:normal;font-size:14px;font-weight:700;display:flex;align-items:center;gap:7px}.kp li em[class]::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 9px 2px var(--c)}.acik{--c:#19c25f}.kpl{--c:#f0333f}
+.drm{font-size:15px;color:var(--soft)}.drm:empty{display:none}.bgn{display:block;margin-top:10px;min-height:46px;padding:10px 18px;border-radius:13px;border:1.5px solid var(--line);background:var(--field);font-size:15px;color:var(--ink)}
 .Kolay{background:#1f77d0}.Orta{background:#d62f2f}.Zor{background:light-dark(#111,#000);box-shadow:0 0 0 1.5px light-dark(#111,#8fa3bf)}
 .rn{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600;font-size:15px}.rn i{display:inline-block;width:26px;height:12px;border-radius:6px;margin-right:8px;vertical-align:-1px}
 .lk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}.lk :is(a,button){display:flex;align-items:center;justify-content:space-between;min-height:62px;padding:12px 20px;border-radius:16px;border:1.5px solid var(--line);background:var(--field);font-weight:700;text-decoration:none;text-align:left}
@@ -81,7 +83,7 @@ footer{font-size:14px;color:var(--soft);padding-block:28px}
 <fieldset id="fd"><legend>Ders almak ister misiniz?</legend><div class="op" id="o-ders"></div></fieldset>
 </form></div></section>
 <section class="plan"><div><h2>Planınız</h2><div class="blt" aria-live="polite"><div class="sol"><div class="trh"><span class="rk" id="t-gun"></span><div id="t-ay"></div></div><dl class="blg" id="t-blg"></dl></div><div class="sag" id="bil"></div></div><p class="not" id="bnot"></p><div class="drs" id="drs"><div id="dy"></div><button type="button" class="yaz">Bize ulaşın</button></div><div class="g"><div id="ula"></div><div id="ekp"></div><div id="gec"></div></div></div></section>
-<section class="pst"><div><h2 id="pb"></h2><p id="pa"></p><p class="rn"><span><i class="Kolay"></i>Kolay</span><span><i class="Orta"></i>Orta</span><span><i class="Zor"></i>Zor</span></p><div class="kap" id="kap"></div></div></section>
+<section class="pst"><div><h2 id="pb"></h2><p id="pa"></p><p class="rn"><span><i class="Kolay"></i>Kolay</span><span><i class="Orta"></i>Orta</span><span><i class="Zor"></i>Zor</span></p><p class="drm" id="drm" role="status"></p><div class="kap" id="kap"></div></div></section>
 <section><div><h2>Fiyatlar, saatler ve pistler</h2><div class="lk" id="pn"><button type="button" data-p="bilet">Bilet fiyatları</button><button type="button" data-p="otobus">Otobüs saatleri</button><button type="button" data-p="pist">Pistler ve uzunlukları</button></div><h2 style="margin-top:44px">Şu an dağda durum ne?</h2><p>Bunlar gün içinde değişir. Resmî sayfaları yeni sekmede açılır, planınız burada kalır.</p><div class="lk" id="lk"></div></div></section>
 <section class="son2"><div><h2>Ders ve kiralama için yazın</h2><p>Planınız kopyalanır, Instagram'da mesaja yapıştırmanız yeter. Böylece size daha hızlı yardımcı oluruz.</p><div class="b"><button type="button" class="yaz">Kopyala ve Instagram'ı aç</button><button type="button" id="kop">Sadece planı kopyala</button></div><p id="dur" role="status" style="margin-top:12px"></p></div></section>
 <div class="alt"><span id="a-gun"></span><button type="button" class="yaz">Bize yazın</button></div>
@@ -114,14 +116,17 @@ for(const k in SEC)$('o-'+k).innerHTML=SEC[k].map(([v,t,a],i)=>`<label><input ty
 $('kisi').innerHTML=[['y','Yetişkin','13 yaş ve üzeri'],['c','Çocuk','0–12 yaş']].map(([k,t,a])=>`<div class="st"><em>${t}<small>${a}</small></em><button type="button" data-k="${k}" data-n="-1" aria-label="${t} azalt">−</button><b id="n-${k}"></b><button type="button" data-k="${k}" data-n="1" aria-label="${t} artır">+</button></div>`).join('');
 $('lk').innerHTML=LK.map(([t,u])=>`<a target="_blank" rel="noopener" href="${u[0]=='/'?R+u:u}">${t}<span aria-hidden="true">↗</span></a>`).join('');
 const tab=(b,r)=>`<table><thead><tr>${b.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</tbody></table>`,saat=a=>`<div class="sa">${a.map(x=>`<i>${x}</i>`).join('')}</div>`;
-const say=m=>+m.replace('.',''),pist=l=>`<ul>${l.map(([no,s,m])=>`<li title="${s}">${no}<i class="${s}" style="width:${m?say(m)/42.1:4}%"></i><small>${m?m+' m':'–'}</small></li>`).join('')}</ul>`;
-const kapi=(z,ilk)=>K.map(([a,b,p])=>`<div class="kp"><div class="kh"><h3>${a}</h3><b>Rakım ${YUK[a]}</b></div><p>${b}</p>${ilk?'<p style="margin-bottom:8px"><b>Alıştıktan sonra:</b></p>':''}${pist(p.filter(x=>!z||z.includes(x[1])))}</div>`).join('');
+let DR=null;const say=m=>+m.replace('.',''),pist=(l,I)=>`<ul>${l.map(([no,s,m])=>`<li title="${s}"${I?' class="dl"':''}>${no}<i class="${s}" style="width:${m?say(m)/42.1:4}%"></i><small>${m?m+' m':'–'}</small>${I?(no in DR.pist?`<em class="${DR.pist[no]?'acik':'kpl'}">${DR.pist[no]?'Açık':'Kapalı'}</em>`:'<em></em>'):''}</li>`).join('')}</ul>`;
+const kapi=(z,ilk,I)=>K.map(([a,b,p])=>`<div class="kp"><div class="kh"><h3>${a}</h3><b>Rakım ${YUK[a]}</b></div><p>${b}</p>${ilk?'<p style="margin-bottom:8px"><b>Alıştıktan sonra:</b></p>':''}${pist(p.filter(x=>!z||z.includes(x[1])),I&&DR)}</div>`).join('');
+const RP=`<a target="_blank" rel="noopener" href="${R}/pist-ve-teleferik-bilgisi">resmî siteden</a>`;
+const drm=()=>DR===null?'':!DR?`Bugünün açık pist bilgisi şu an alınamıyor. İsterseniz ${RP} bakabilirsiniz.`:`Açık ve kapalı bilgisi bugüne ait, ${RP} saat ${new Date(DR.zaman).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'}).replace(':','.')} itibarıyla alındı.`;
 const PEN={
 bilet:['Bilet fiyatları',()=>`<h3>Kayakçı</h3>`+tab(['Bilet','Yetişkin (13+)','Çocuk (0–12)'],[[1,150,125],[7,1000,750],[14,1900,1400],[30,3750,2800],[50,5000,4400],[100,9000,7500],[200,16000,13000]].map(([n,a,b])=>[n+' çıkış',tl(a),tl(b)]))+`<h3>Yaya</h3>`+tab(['Bilet','Yetişkin (13+)','Çocuk (7–12)'],[['1 çıkış',tl(125),tl(75)]])+`<p>0–6 yaş yayalar ücretsiz.</p><h3>Yürüyen bant</h3>`+tab(['Bilet','Fiyat'],[['5 çıkış',tl(125)],['10 çıkış',tl(250)]])+`<p>İlk alımda bir defaya mahsus 50 TL kart ücreti var. Biletler 2026–2027 sezonunda istediğiniz gün kullanılabilir.</p>`],
 otobus:['Otobüs saatleri',()=>`<p>Otobüsler cumartesi ve pazar günleri çalışıyor.</p><h3>Kaleönü'nden Erciyes'e</h3>${saat(GID)}<h3>Erciyes'ten dönüş</h3>${saat(DON)}<p>Seferler hava ve yol durumuna göre değişebilir.</p>`],
-pist:['Pistler ve uzunlukları',()=>`<p>Mavi kolay, kırmızı orta, siyah zor seviye. Pistlerin hepsi her gün açık olmayabilir.</p><div class="kap">${kapi()}</div>`]};
+pist:['Pistler ve uzunlukları',()=>`<p>Çubuklarda mavi kolay, kırmızı orta, siyah zor seviye.</p><p>${drm()}</p><div class="kap">${kapi(0,0,1)}</div>`]};
 const pen=$('pen');
-$('pn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const[a,f]=PEN[b.dataset.p];$('pbas').textContent=a;$('pic').innerHTML=f();pen.showModal();pen.scrollTop=0;document.documentElement.style.overflow='hidden'});
+const penAc=k=>{const[a,f]=PEN[k];$('pbas').textContent=a;$('pic').innerHTML=f();pen.showModal();pen.scrollTop=0;document.documentElement.style.overflow='hidden'};
+$('pn').addEventListener('click',e=>{const b=e.target.closest('button');if(b)penAc(b.dataset.p)});$('drm').addEventListener('click',e=>{if(e.target.closest('.bgn'))penAc('pist')});
 $('kapat').addEventListener('click',()=>pen.close());pen.addEventListener('click',e=>{if(e.target==pen)pen.close()});pen.addEventListener('close',()=>{document.documentElement.style.overflow=''});
 let metin='';
 function ciz(){
@@ -147,9 +152,9 @@ function ciz(){
  $('dy').innerHTML=`<h3>İlk gününüzde özel ders alabilirsiniz</h3><p>Detaylı bilgi için bize ulaşabilirsiniz.</p>`;
  $('gec').hidden=!gece;$('gec').innerHTML=`<h3>Akşam da kayabilirsiniz</h3><p>Cuma, cumartesi ve pazar günleri Tekir Kapı'daki 13 numaralı pistte saat 20.00'ye kadar gece kayağı var. Ek ücret yok.</p><small>Gece kayağı hava durumuna bağlı olarak yapılır.</small>${oto&&hs?'<small style="margin-top:8px">Son otobüs 17.30\'da. Geceye kalacaksanız dönüşünüzü önceden ayarlayın.</small>':''}`;
  $('pb').textContent=ilk?'İlk gününüz için uygun yerler':'Seviyenize uyabilecek pistler';
- $('pa').textContent=(ilk?'Dört kapıda da yürüyen bant var, ilk denemeler için iyi bir başlangıç olabilir. Alıştıktan sonra mavi pistlere geçebilirsiniz.':D.sev=='orta'?'Mavi pistler kolay seviye. Gün içinde hangilerinin açık olduğuna resmî sayfadan bakabilirsiniz.':'Kırmızı pistler orta, siyah pistler zor seviye. Üst pistler havaya göre kapalı olabilir.')+' Çubuklar pistin uzunluğunu gösteriyor.';
+ $('pa').textContent=(ilk?'Dört kapıda da yürüyen bant var, ilk denemeler için iyi bir başlangıç olabilir. Alıştıktan sonra mavi pistlere geçebilirsiniz.':D.sev=='orta'?'Mavi pistler kolay seviye.':'Kırmızı pistler orta, siyah pistler zor seviye. Üst pistler havaya göre kapalı olabilir.')+' Çubuklar pistin uzunluğunu gösteriyor.';
  const z={ilk:['Kolay'],orta:['Kolay'],iyi:['Orta','Zor']}[D.sev];document.querySelectorAll('.rn span').forEach(x=>x.hidden=!z.includes(x.textContent));
- $('kap').innerHTML=kapi(z,ilk);
+ const bg=D.gun==iso(new Date());$('drm').innerHTML=bg?drm():'Hangi pistlerin açık olacağı her gün değişir. Geleceğiniz günün sabahı bu sayfaya yeniden bakarsanız açık pistleri burada görebilirsiniz.'+(DR?' <button type="button" class="bgn">Bugün hangi pistler açık?</button>':'');$('kap').innerHTML=kapi(z,ilk,bg);
  $('a-gun').innerHTML=`<b>${f({day:'numeric',month:'long'})}${n?' · '+tl(top):''}</b>Ders ve kiralama için`;
  metin=`Merhaba, Erciyes planım:\nGün: ${tar}\nNereden: ${ad('ner')}\nSeviye: ${ad('sev')}${ilk?' (ilk kez)':''}\nKişi: ${D.y} yetişkin${D.c?`, ${D.c} çocuk`:''}\nEkipman: ${D.ekp=='yok'?'Kiralamak istiyorum':'Var'}${ilk&&D.ders?`\nDers: ${ad('ders')}`:''}\n${ilk&&D.ders=='yok'?'Kiralama':'Ders ve kiralama'} hakkında bilgi alabilir miyim?`;
  try{localStorage.setItem('erc-plan',JSON.stringify(D))}catch(e){}
@@ -163,4 +168,6 @@ document.querySelectorAll('.yaz').forEach(b=>b.addEventListener('click',()=>{kop
 hot?.snapshot?.(()=>D);
 const bas=d=>{for(const k in D)if(d&&k in d)D[k]=d[k];ciz()};
 hot?.ready?hot.ready(bas):bas(hot?.data);
+const cek=()=>fetch('durum.json?'+Math.floor(Date.now()/3e5)).then(r=>r.ok?r.json():0).then(j=>{const y=j&&Date.now()-new Date(j.zaman);DR=j&&y<108e5&&Object.keys(j.pist).length>29?j:false}).catch(()=>{DR=false}).then(ciz);
+cek();document.addEventListener('visibilitychange',()=>{if(!document.hidden)cek()});
 }</script></body></html>

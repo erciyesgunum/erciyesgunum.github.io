@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Erciyes günümü planla</title>
+<meta name="claude:search" content="Erciyes'e gelenler için günlük kayak planlayıcı. Ziyaretçi günü, nereden geldiğini, seviyesini ve kişi sayısını seçer; planı kayak bileti görünümünde bir kartta, otobüs saatleri ve bilet tutarıyla görür. Pist uzunlukları renkli çubuklarla gösterilir. Dağ fotoğraflı, lacivert ve turuncu, telefona uygun gezi planlayıcısı.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a1830);--ink:light-dark(#0b2545,#eef4fb);--soft:light-dark(#4a5d78,#a9bbd3);--line:light-dark(#d3dde8,#2b4264);--field:light-dark(#fff,#122543);--kar:light-dark(#eaf2fb,#0f2142);--navy:light-dark(#0b2545,#122f59);--or:#ff6b2c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big,.gn b,.rk{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(25px,5vw,36px);margin-bottom:10px;text-wrap:balance}h3{font-size:17px;margin:20px 0 6px}p{margin:0 0 10px;max-width:66ch}a{color:inherit}
+button{font:700 16px Inter,system-ui,sans-serif;cursor:pointer;color:inherit}
+:is(button,a,input):focus-visible,.op input:focus-visible+span,.gn input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+section,footer{padding:clamp(34px,5vw,64px) max(5vw,16px)}section>div,footer p,.ic{max-width:1120px;margin-inline:auto}
+header{position:relative;color:#fff;background:#12509d;overflow:hidden}
+.ic{position:relative;z-index:1;padding-top:clamp(30px,5vw,56px)}header{padding-inline:max(5vw,16px)}
+h1{font-size:clamp(40px,9.5vw,76px);max-width:11ch;text-wrap:balance}.ic p{font-size:clamp(17px,2.2vw,20px);margin-top:12px;max-width:34ch}
+header::before{content:"";position:absolute;inset:0;background:linear-gradient(#0b3a7a,#2871bc 58%)}
+header img{position:relative;display:block;width:calc(100% + 10vw);max-width:none;margin:clamp(-280px,-15vw,-105px) -5vw 0;height:clamp(385px,46vw,760px);object-fit:cover;object-position:52% 100%;-webkit-mask:linear-gradient(transparent,#000 34%);mask:linear-gradient(transparent,#000 34%)}
+.form{position:relative;z-index:2;margin-top:-64px;padding-block:0}
+.form>div{background:var(--bg);border-radius:26px;padding:clamp(20px,4vw,40px);box-shadow:0 -2px 0 rgba(255,255,255,.5) inset,0 18px 50px rgba(8,30,66,.18);border:1px solid var(--line)}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:700;font-size:18px;margin-bottom:10px;padding:0}
+.q{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px 48px}.tam{grid-column:1/-1}
+.gn{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.gn label,.op label{cursor:pointer;position:relative}.gn input,.op input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.gn span{display:grid;justify-items:center;align-content:center;gap:3px;height:76px;border:1.5px solid var(--line);border-radius:14px;background:var(--field);font-size:14px;font-weight:600;color:var(--soft)}.gn b{font-size:23px;color:var(--ink)}
+.dg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:12px;font-weight:600;color:var(--soft)}
+input[type=date]{font:600 16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:12px;min-height:46px;padding:8px 14px}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}#o-ner,#o-ekp,#o-bil{grid-template-columns:repeat(2,minmax(0,1fr))}:is(#o-sev,#o-ders){grid-template-columns:repeat(3,minmax(0,1fr))}
+.op span{display:flex;flex-direction:column;justify-content:space-between;gap:10px;height:100%;min-height:88px;padding:13px 14px;border:1.5px solid var(--line);border-radius:16px;background:var(--field);font-weight:600;line-height:1.25}
+.op svg{width:30px;height:30px;fill:none;stroke:var(--or);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#o-bil span{min-height:50px;justify-content:center}
+.op input:checked+span,.gn input:checked+span{background:var(--navy);color:#fff;border-color:var(--navy)}.gn input:checked+span b{color:#fff}
+:root[data-theme=dark] :is(.op,.gn) input:checked+span{border-color:var(--or)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.op,.gn) input:checked+span{border-color:var(--or)}}
+.st{display:flex;align-items:center;gap:12px;padding:8px 0}.st em{font-style:normal;font-weight:600;flex:1}.st small{display:block;color:var(--soft);font-weight:400;font-size:14px}.st b{min-width:30px;text-align:center;font-size:22px}
+.st button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--field);font-size:23px;line-height:1}
+.plan{background:linear-gradient(#0b2545,#123a70);color:#fff;margin-top:clamp(34px,5vw,64px)}
+.blt{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,310px);background:#fff;color:#0b2545;border-radius:22px;margin:18px 0 34px;filter:drop-shadow(0 14px 26px rgba(0,0,0,.32));--n:radial-gradient(circle at 50% 50%,#000 0 0)}
+.sol,.sag{padding:clamp(20px,3.4vw,34px)}.sol{border-radius:22px 0 0 22px}.sag{background:var(--or);border-radius:0 22px 22px 0;position:relative;border-left:3px dashed #fff}
+.sag::before,.sag::after{content:"";position:absolute;left:-15px;width:27px;height:27px;border-radius:50%;background:#103261}.sag::before{top:-13px}.sag::after{bottom:-13px}
+.trh{display:flex;align-items:center;gap:18px}.trh .rk{font-size:clamp(70px,15vw,118px);line-height:.85;letter-spacing:-.02em}.trh div{font-weight:700;font-size:clamp(19px,3vw,25px);line-height:1.2}
+.blg{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px clamp(18px,4vw,44px);margin:22px 0 0}.blg dt{font-size:14px;color:#4a5d78}.blg dd{margin:0;font-weight:700;grid-row:2}
+.sag .big{font-size:clamp(38px,6vw,50px);margin:2px 0 8px;white-space:nowrap}.sag p{font-size:15px;line-height:1.4;margin:0}
+.not{color:#cfdcec;font-size:14.5px;margin-top:-18px;max-width:80ch}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:30px 48px;margin-top:26px}.g h3{margin-top:0;font-size:20px}.g small{font-size:14px;color:#cfdcec;display:block}.g .big{font-size:52px;margin-bottom:6px}
+.sa{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 14px}.sa i{font-style:normal;font-weight:700;padding:6px 11px;border-radius:9px;background:rgba(255,255,255,.14);font-variant-numeric:tabular-nums}.sa i.son{background:var(--or);color:#0b2545}
+.pst{background:var(--kar)}.kap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px;margin-top:22px}
+.kp{background:var(--bg);border-radius:20px;padding:20px 22px 22px}.kp header,.kh{all:unset}.kh{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.kh h3{margin:0;font-size:22px}.kh b{font-variant-numeric:tabular-nums;color:var(--soft)}
+.kp p{color:var(--soft);font-size:15px;margin:2px 0 12px}.kp ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.kp li{display:grid;grid-template-columns:44px minmax(0,1fr) 68px;align-items:center;gap:10px;font-weight:700}.kp li i{display:block;height:14px;border-radius:7px;min-width:14px}.kp li small{font-size:14px;font-weight:600;color:var(--soft);text-align:right;font-variant-numeric:tabular-nums}
+.Kolay{background:#1f77d0}.Orta{background:#d62f2f}.Zor{background:light-dark(#111,#000);box-shadow:0 0 0 1.5px light-dark(#111,#8fa3bf)}
+.rn{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600;font-size:15px}.rn i{display:inline-block;width:26px;height:12px;border-radius:6px;margin-right:8px;vertical-align:-1px}
+.lk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}.lk :is(a,button){display:flex;align-items:center;justify-content:space-between;min-height:62px;padding:12px 20px;border-radius:16px;border:1.5px solid var(--line);background:var(--field);font-weight:700;text-decoration:none;text-align:left}
+.lk button{background:var(--navy);color:#fff;border-color:var(--navy)}.lk button::after{content:"+";font-size:24px;color:#ffb48f}
+.son2{background:var(--or);color:#0b2545}.b{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.b>*{min-height:58px;padding:12px 24px;border-radius:16px;font-size:17px;font-weight:700;border:0;background:#0b2545;color:#fff;text-decoration:none;display:flex;align-items:center}.b #kop{background:transparent;color:#0b2545;border:2px solid #0b2545}
+.alt{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:#0b2545;color:#fff;border-top:1px solid #2b4a78}.alt span{font-size:14px;line-height:1.25;color:#cfdcec}.alt b{display:block;font-size:19px;color:#fff}.alt button{border:0;background:var(--or);color:#0b2545;min-height:48px;padding:10px 20px;border-radius:14px;flex:none}
+@media(min-width:900px){.alt{display:none}.form{margin-top:-110px}#o-ner{grid-template-columns:repeat(4,minmax(0,1fr))}.tam .gn{gap:10px}.gn span{height:92px}.gn b{font-size:30px}}
+@media(max-width:680px){.blt{grid-template-columns:minmax(0,1fr)}.sol{border-radius:22px 22px 0 0}.sag{border-radius:0 0 22px 22px;border-left:0;border-top:3px dashed #fff}.sag::before,.sag::after{top:-15px;bottom:auto}.sag::before{left:-13px}.sag::after{left:auto;right:-13px}.form>div{padding:20px 16px}.gn{gap:4px}.gn span{font-size:13px;letter-spacing:-.02em}.gn b{font-size:21px}.op span{padding:12px}:is(#o-sev,#o-ders) span{font-size:15px;padding:11px}}
+dialog{border:0;padding:0;width:min(680px,calc(100vw - 24px));max-height:86dvh;overflow:auto;border-radius:22px;background:var(--bg);color:var(--ink)}dialog::backdrop{background:rgba(5,15,32,.72)}
+.ust{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 14px 14px 20px;background:var(--bg);border-bottom:1px solid var(--line)}.ust h2{margin:0;font-size:24px}.ust button{flex:0 0 46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--field)}
+#pic{padding:16px 20px 22px}#pic>h3:first-child{margin-top:0}#pic .sa i{background:var(--navy);color:#fff}#pic .kp{padding:14px 0}#pic .kap{grid-template-columns:minmax(0,1fr);gap:8px}
+table{width:100%;border-collapse:collapse;margin-bottom:12px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:9px 0 9px 8px;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft)}td{font-weight:600}th:first-child,td:first-child{text-align:left;padding-left:0}
+footer{font-size:14px;color:var(--soft);padding-block:28px}
+.sv{display:flex;align-items:flex-end;gap:4px;height:28px;flex:none}.sv u{width:8px;height:10px;border-radius:3px;background:var(--line)}.sv u:nth-child(2){height:19px}.sv u:nth-child(3){height:28px}.sv u.d{background:var(--or)}input:checked+span .sv u:not(.d){background:rgba(255,255,255,.28)}
+:is(#o-sev,#o-ders) em{font-style:normal;font-weight:700;font-size:17px}:is(#o-sev,#o-ders) small{display:block;margin-top:3px;font-size:14px;font-weight:500;line-height:1.35;color:var(--soft)}:is(#o-sev,#o-ders) input:checked+span small{color:#cfdcec}
+@media(min-width:681px){:is(#o-sev,#o-ders) span{justify-content:flex-start;gap:14px}}
+@media(max-width:680px){:is(#o-sev,#o-ders){grid-template-columns:minmax(0,1fr)}:is(#o-sev,#o-ders) span{flex-direction:row;align-items:center;justify-content:flex-start;gap:16px;min-height:68px;padding:11px 16px}}
+.drs{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;margin-top:24px;padding:clamp(18px,3vw,28px);border:2px solid var(--or);border-radius:22px;background:rgba(255,107,44,.12)}.drs[hidden],.g>[hidden]{display:none}.drs>div{flex:1 1 300px}.drs h3{margin:0 0 6px;font-size:21px}.drs p{margin:0 0 6px}.drs button{flex:0 1 auto;min-height:54px;padding:12px 26px;border:0;border-radius:15px;background:var(--or);color:#0b2545}
+@media(max-width:680px){.drs button{flex:1 1 100%}}
+@media(min-width:681px){#o-ders{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+</style></head><body>
+<header><div class="ic"><h1>Erciyes günümü planla</h1><p>Gününüzü seçin, planınız hazır olsun.</p></div><img src="erciyes_kayak.jpg" width="1672" height="941" alt="Erciyes Dağı, önünde kayak pisti ve telesiyej"></header>
+<main>
+<section class="form"><div><form id="f" class="q">
+<fieldset class="tam"><legend>Hangi gün geliyorsunuz?</legend><div class="gn" id="gunler"></div><label class="dg" for="gun">Başka bir gün <input type="date" id="gun"></label></fieldset>
+<fieldset class="tam"><legend>Nereden geliyorsunuz?</legend><div class="op" id="o-ner"></div></fieldset>
+<fieldset><legend>Seviyeniz nedir?</legend><div class="op" id="o-sev"></div></fieldset>
+<fieldset><legend>Ekipmanınız var mı?</legend><div class="op" id="o-ekp"></div></fieldset>
+<fieldset><legend>Kaç kişi kayacak?</legend><div id="kisi"></div></fieldset>
+<fieldset id="fb"><legend>Hangi bilet?</legend><div class="op" id="o-bil"></div></fieldset>
+<fieldset id="fd"><legend>Ders almak ister misiniz?</legend><div class="op" id="o-ders"></div></fieldset>
+</form></div></section>
+<section class="plan"><div><h2>Planınız</h2><div class="blt" aria-live="polite"><div class="sol"><div class="trh"><span class="rk" id="t-gun"></span><div id="t-ay"></div></div><dl class="blg" id="t-blg"></dl></div><div class="sag" id="bil"></div></div><p class="not" id="bnot"></p><div class="drs" id="drs"><div id="dy"></div><button type="button" class="yaz">Bize ulaşın</button></div><div class="g"><div id="ula"></div><div id="ekp"></div><div id="gec"></div></div></div></section>
+<section class="pst"><div><h2 id="pb"></h2><p id="pa"></p><p class="rn"><span><i class="Kolay"></i>Kolay</span><span><i class="Orta"></i>Orta</span><span><i class="Zor"></i>Zor</span></p><div class="kap" id="kap"></div></div></section>
+<section><div><h2>Fiyatlar, saatler ve pistler</h2><div class="lk" id="pn"><button type="button" data-p="bilet">Bilet fiyatları</button><button type="button" data-p="otobus">Otobüs saatleri</button><button type="button" data-p="pist">Pistler ve uzunlukları</button></div><h2 style="margin-top:44px">Şu an dağda durum ne?</h2><p>Bunlar gün içinde değişir. Resmî sayfaları yeni sekmede açılır, planınız burada kalır.</p><div class="lk" id="lk"></div></div></section>
+<section class="son2"><div><h2>Ders ve kiralama için yazın</h2><p>Planınız kopyalanır, Instagram'da mesaja yapıştırmanız yeter. Böylece size daha hızlı yardımcı oluruz.</p><div class="b"><button type="button" class="yaz">Kopyala ve Instagram'ı aç</button><button type="button" id="kop">Sadece planı kopyala</button></div><p id="dur" role="status" style="margin-top:12px"></p></div></section>
+<div class="alt"><span id="a-gun"></span><button type="button" class="yaz">Bize yazın</button></div>
+</main>
+<dialog id="pen" aria-labelledby="pbas"><div class="ust"><h2 id="pbas"></h2><button type="button" id="kapat" aria-label="Kapat">✕</button></div><div id="pic"></div></dialog>
+<footer><p>Bilgilerin son kontrolü: 22 Aralık 2026. Saatler, fiyatlar ve açık pistler değişebilir. Bu sayfa @erciyesdaily tarafından hazırlandı, Erciyes Kayak Merkezi'nin resmî sayfası değildir.</p><p>Dağın kaynak fotoğrafı: <a href="https://commons.wikimedia.org/wiki/File:Erciyes_mauntain_-_panoramio.jpg" target="_blank" rel="noopener">brandmaster07</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.tr" target="_blank" rel="noopener">CC BY 3.0</a>, bu fotoğraftan yapay zekâ ile hazırlanmış temsilî görsel.</p></footer>
+<script>{
+const R='https://www.kayserierciyes.com.tr',$=i=>document.getElementById(i),tl=n=>n.toLocaleString('tr-TR')+' TL';
+// simgeler: 24x24 çizgi
+const S={hava:'M3 13l7 1 4 6h2l-2-6 5-.500a1.500 1.500 0 0 0 0-3L14 10l2-6h-2l-4 6-5 .500L3.500 8H2z',otogar:'M4 16V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10zM4 11h16M6 16v3M18 16v3M7.500 13.500h.01M16.500 13.500h.01',sehir:'M3 20h18M5 20V9h6v11M11 20V4h8v16M14 8h2M14 12h2M14 16h2M8 13h.01M8 16.500h.01',arac:'M3 16v-4l2.500-6h13L21 12v4zM3 12h18M5 16v2.500M19 16v2.500M7 14h.01M17 14h.01',
+ilk:'M2 18l20-4',orta:'M2 20L22 9',iyi:'M4 21L19 3',yok:'M5 3l3 15M10 3L7 18M4 21l5-1M15 7h5l1 13h-7zM15.500 7a2 2 0 0 1 4 0',var:'M4 12.500l5 5L20 6.500'};
+const simge=v=>S[v]?`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${S[v]}"/>${{ilk:'<circle cx="11" cy="11.500" r="2.500"/>',orta:'<circle cx="10" cy="11" r="2.500"/>',iyi:'<circle cx="8.500" cy="9.500" r="2.500"/>'}[v]||''}</svg>`:'';
+const SEC={ner:[['hava','Havalimanı'],['otogar','Otogar'],['sehir','Şehir merkezi'],['arac','Kendi aracım']],sev:[['ilk','Başlangıç','İlk kez kayacağım'],['orta','Orta','Mavi pistlerde kayabiliyorum'],['iyi','İleri','Kırmızı ve siyah pistlerde kayıyorum']],ekp:[['yok','Yok, kiralayacağım'],['var','Var']],bil:[['1','1 çıkış'],['7','7 çıkış'],['14','14 çıkış'],['30','30 çıkış']],ders:[['ozel','Özel ders','İlk gününüzde yanınızda bir eğitmen olsun'],['yok','İstemiyorum','Ders almadan geleceğim']]};
+const YUK={'Tekir Kapı':'2.209 m','Develi Kapı':'2.225 m','Hisarcık Kapı':'2.266 m','Hacılar Kapı':'2.088 m'};
+const FIY={1:[150,125],7:[1000,750],14:[1900,1400],30:[3750,2800]};
+const GID=['08.30','09.30','10.00','10.30','11.00','11.30'],DON=['14.30','15.30','16.00','16.30','17.00','17.30'];
+const K=[
+['Tekir Kapı','Yürüyen bant 09.00–17.30, Tekir Gondol 09.00–17.00',[['13','Kolay','1.650'],['13a','Kolay','920'],['13b','Kolay','1.750'],['12','Orta','2.119']]],
+['Develi Kapı','Yürüyen bant 09.00–16.30, eğitim pisti var',[['16','Kolay','1.245'],['16a','Kolay','1.360'],['16b','Kolay','1.500'],['16c','Kolay','1.150'],['19','Kolay','1.500'],['19a','Kolay','1.150'],['19b','Kolay','750'],['15','Orta','2.370'],['15a','Orta','1.100'],['15b','Orta','2.250'],['15c','Orta','1.700']]],
+['Hisarcık Kapı','Yürüyen bant 09.00–16.30, eğitim pisti: 11a',[['11a','Kolay','640'],['6','Kolay','1.281'],['6a','Kolay','673'],['7','Kolay','2.882'],['10a','Kolay',''],['11','Kolay','2.075'],['7a','Orta','346'],['9','Orta','2.425'],['10','Orta','1.050'],['18a','Orta','1.930'],['8','Zor','1.510'],['14','Zor','4.210'],['14a','Zor','1.050'],['17','Zor','1.860'],['18','Zor','1.170']]],
+['Hacılar Kapı','Yürüyen bant 09.00–17.30, Lifos Gondol 09.00–16.30',[['3','Kolay','2.514'],['5','Kolay','2.561'],['1b','Orta','2.673'],['2','Orta','2.665'],['2a','Orta','1.227'],['2b','Orta','990'],['3a','Orta','807'],['3b','Orta','450'],['4','Orta','2.624'],['1','Zor','2.465']]]];
+const LK=[['Açık pistler ve teleferikler','/pist-ve-teleferik-bilgisi'],['Hava ve yol durumu','/hava-durumu'],['Canlı kameralar','https://tv.kayseri.bel.tr/erciyes.php']];
+const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-'),ek=n=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()+n);return d};
+const cmt=()=>iso(ek((6-new Date().getDay()+7)%7));
+let D={gun:cmt(),ner:'sehir',sev:'ilk',ekp:'yok',bil:'7',ders:'',y:2,c:0};
+try{const s=JSON.parse(localStorage.getItem('erc-plan')||'{}');for(const k in D)if(k in s)D[k]=s[k];if(!(D.gun>=iso(new Date())))D.gun=cmt()}catch(e){}
+const hot=self.claude?.hot;
+$('gunler').innerHTML=[0,1,2,3,4,5,6].map(n=>{const d=ek(n),v=iso(d);return`<label><input type="radio" name="gun" id="g-${v}" value="${v}" aria-label="${d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})}"><span>${n?d.toLocaleDateString('tr-TR',{weekday:'short'}):'Bugün'}<b>${d.getDate()}</b></span></label>`}).join('');
+for(const k in SEC)$('o-'+k).innerHTML=SEC[k].map(([v,t,a],i)=>`<label><input type="radio" name="${k}" id="${k}-${v}" value="${v}"><span>${a?(k=='sev'?`<i class="sv" aria-hidden="true">${[0,1,2].map(n=>`<u${n<=i?' class="d"':''}></u>`).join('')}</i>`:'')+`<em>${t}<small>${a}</small></em>`:simge(v)+t}</span></label>`).join('');
+$('kisi').innerHTML=[['y','Yetişkin','13 yaş ve üzeri'],['c','Çocuk','0–12 yaş']].map(([k,t,a])=>`<div class="st"><em>${t}<small>${a}</small></em><button type="button" data-k="${k}" data-n="-1" aria-label="${t} azalt">−</button><b id="n-${k}"></b><button type="button" data-k="${k}" data-n="1" aria-label="${t} artır">+</button></div>`).join('');
+$('lk').innerHTML=LK.map(([t,u])=>`<a target="_blank" rel="noopener" href="${u[0]=='/'?R+u:u}">${t}<span aria-hidden="true">↗</span></a>`).join('');
+const tab=(b,r)=>`<table><thead><tr>${b.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</tbody></table>`,saat=a=>`<div class="sa">${a.map(x=>`<i>${x}</i>`).join('')}</div>`;
+const say=m=>+m.replace('.',''),pist=l=>`<ul>${l.map(([no,s,m])=>`<li title="${s}">${no}<i class="${s}" style="width:${m?say(m)/42.1:4}%"></i><small>${m?m+' m':'–'}</small></li>`).join('')}</ul>`;
+const kapi=(z,ilk)=>K.map(([a,b,p])=>`<div class="kp"><div class="kh"><h3>${a}</h3><b>Rakım ${YUK[a]}</b></div><p>${b}</p>${ilk?'<p style="margin-bottom:8px"><b>Alıştıktan sonra:</b></p>':''}${pist(p.filter(x=>!z||z.includes(x[1])))}</div>`).join('');
+const PEN={
+bilet:['Bilet fiyatları',()=>`<h3>Kayakçı</h3>`+tab(['Bilet','Yetişkin (13+)','Çocuk (0–12)'],[[1,150,125],[7,1000,750],[14,1900,1400],[30,3750,2800],[50,5000,4400],[100,9000,7500],[200,16000,13000]].map(([n,a,b])=>[n+' çıkış',tl(a),tl(b)]))+`<h3>Yaya</h3>`+tab(['Bilet','Yetişkin (13+)','Çocuk (7–12)'],[['1 çıkış',tl(125),tl(75)]])+`<p>0–6 yaş yayalar ücretsiz.</p><h3>Yürüyen bant</h3>`+tab(['Bilet','Fiyat'],[['5 çıkış',tl(125)],['10 çıkış',tl(250)]])+`<p>İlk alımda bir defaya mahsus 50 TL kart ücreti var. Biletler 2026–2027 sezonunda istediğiniz gün kullanılabilir.</p>`],
+otobus:['Otobüs saatleri',()=>`<p>Otobüsler cumartesi ve pazar günleri çalışıyor.</p><h3>Kaleönü'nden Erciyes'e</h3>${saat(GID)}<h3>Erciyes'ten dönüş</h3>${saat(DON)}<p>Seferler hava ve yol durumuna göre değişebilir.</p>`],
+pist:['Pistler ve uzunlukları',()=>`<p>Mavi kolay, kırmızı orta, siyah zor seviye. Pistlerin hepsi her gün açık olmayabilir.</p><div class="kap">${kapi()}</div>`]};
+const pen=$('pen');
+$('pn').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const[a,f]=PEN[b.dataset.p];$('pbas').textContent=a;$('pic').innerHTML=f();pen.showModal();pen.scrollTop=0;document.documentElement.style.overflow='hidden'});
+$('kapat').addEventListener('click',()=>pen.close());pen.addEventListener('click',e=>{if(e.target==pen)pen.close()});pen.addEventListener('close',()=>{document.documentElement.style.overflow=''});
+let metin='';
+function ciz(){
+ if(D.ders=='grup')D.ders='';
+ const g=new Date(D.gun+'T12:00'),w=g.getDay(),hs=w==0||w==6,gece=[5,6,0].includes(w),n=D.y+D.c,ilk=D.sev=='ilk',oto=D.ner!='arac',f=o=>g.toLocaleDateString('tr-TR',o);
+ const tar=f({day:'numeric',month:'long',weekday:'long'}),som=D.gun>='2027-01-25'&&D.gun<='2027-02-05',ad=k=>SEC[k].find(x=>x[0]==D[k])[1];
+ $('gun').value=D.gun;document.querySelectorAll('[name=gun]').forEach(x=>x.checked=x.value==D.gun);for(const k in SEC){const r=$(k+'-'+D[k]);if(r)r.checked=true}$('n-y').textContent=D.y;$('n-c').textContent=D.c;$('fb').hidden=ilk;$('fd').hidden=!ilk;
+ $('t-gun').textContent=g.getDate();$('t-ay').innerHTML=f({month:'long'})+'<br>'+f({weekday:'long'});
+ $('t-blg').innerHTML=[['Kişi',[D.y&&D.y+' yetişkin',D.c&&D.c+' çocuk'].filter(Boolean).join(', ')||'–'],['Seviye',ad('sev')],['Geliş',ad('ner')]].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+ const ilkAdim={hava:'Havalimanı çıkışındaki otobüslerle şehir merkezine gelin.',otogar:'Otogardan tramvayla şehir merkezine geçin.',sehir:''}[D.ner];
+ let u;
+ if(!oto)u=`<h3>Kendi aracınızla</h3><p class="big">20 dk</p><p>Şehir merkezinden yaklaşık süre bu. Havalimanından yaklaşık 25, Kapadokya'dan 60 dakika.</p><small>Yola çıkmadan yol durumuna bakın, bağlantısı aşağıda.</small>`;
+ else if(hs)u=`<h3>Otobüsle</h3>${ilkAdim?`<p>${ilkAdim}</p>`:''}<p>Kaleönü duraklarından kalkış:</p><div class="sa">${GID.map(x=>`<i>${x}</i>`).join('')}</div><p>Erciyes'ten dönüş (turuncu son sefer):</p><div class="sa">${DON.map((x,i)=>`<i${i==5?' class="son"':''}>${x}</i>`).join('')}</div><small>Hava ve yol durumuna göre değişebilir.</small>`;
+ else u=`<h3>Develi minibüsüyle</h3>${ilkAdim?`<p>${ilkAdim}</p>`:''}<p>Erciyes otobüsleri cumartesi ve pazar günleri çalışıyor. ${som?'Yarıyıl tatilinde ek sefer olup olmadığına resmî duyurudan bakın. ':''}Hafta içi 15 dakikada bir kalkan Develi minibüsleriyle gelebilirsiniz.</p><small>Dönüş için 153'ü arayıp yer ayırtmak gerekiyor. Kalkış yerini de buradan sorabilirsiniz.</small>`;
+ $('ula').innerHTML=u;
+ let top,ac;const kart=n*50;
+ if(ilk){top=n*250;ac=`${n} kişi, 10 çıkışlık yürüyen bant bileti. Kişi başı 250 TL.`}
+ else{const[a,b]=FIY[D.bil];top=D.y*a+D.c*b+kart;ac=`${D.bil} çıkışlık bilet: `+[D.y&&`${D.y} yetişkin × ${tl(a)}`,D.c&&`${D.c} çocuk × ${tl(b)}`].filter(Boolean).join(', ')+`. ${tl(kart)} kart ücreti dahil.`}
+ $('bil').innerHTML=`<b>Tahmini bilet tutarı</b><p class="big">${n?tl(top):'–'}</p><p>${n?ac:'Kişi sayısını seçin.'}</p>`;
+ $('bnot').textContent=ilk?'İlk kez kayacaklar için yürüyen bant fiyatı gösteriliyor, teleferik dahil değil. Kart ücreti alınırsa kişi başı 50 TL eklenir. Güncel fiyatı gişeden teyit edebilirsiniz.':'Biletler sezon içinde başka bir gün de kullanılabilir. Kullanılmayan çıkış sonraki sezona geçmez. Kartınız varsa kart ücreti ödenmez.';
+ $('ekp').innerHTML=`<h3>${D.ekp=='yok'?'Kiralama':'Ekipmanınız hazır'}</h3><p>${D.ekp=='yok'?'Kayak takımı ve kıyafet kiralamak için <a href="https://ig.me/m/erciyesdaily">bize yazın</a>, yardımcı olalım. Kask takmak zorunlu, onu da unutmayın.':'Kaskınızı unutmayın, kask kullanımı zorunlu.'}</p>`;
+ $('drs').hidden=!ilk||D.ders=='yok';
+ $('dy').innerHTML=`<h3>İlk gününüzde özel ders alabilirsiniz</h3><p>Detaylı bilgi için bize ulaşabilirsiniz.</p>`;
+ $('gec').hidden=!gece;$('gec').innerHTML=`<h3>Akşam da kayabilirsiniz</h3><p>Cuma, cumartesi ve pazar günleri Tekir Kapı'daki 13 numaralı pistte saat 20.00'ye kadar gece kayağı var. Ek ücret yok.</p><small>Gece kayağı hava durumuna bağlı olarak yapılır.</small>${oto&&hs?'<small style="margin-top:8px">Son otobüs 17.30\'da. Geceye kalacaksanız dönüşünüzü önceden ayarlayın.</small>':''}`;
+ $('pb').textContent=ilk?'İlk gününüz için uygun yerler':'Seviyenize uyabilecek pistler';
+ $('pa').textContent=(ilk?'Dört kapıda da yürüyen bant var, ilk denemeler için iyi bir başlangıç olabilir. Alıştıktan sonra mavi pistlere geçebilirsiniz.':D.sev=='orta'?'Mavi pistler kolay seviye. Gün içinde hangilerinin açık olduğuna resmî sayfadan bakabilirsiniz.':'Kırmızı pistler orta, siyah pistler zor seviye. Üst pistler havaya göre kapalı olabilir.')+' Çubuklar pistin uzunluğunu gösteriyor.';
+ const z={ilk:['Kolay'],orta:['Kolay'],iyi:['Orta','Zor']}[D.sev];document.querySelectorAll('.rn span').forEach(x=>x.hidden=!z.includes(x.textContent));
+ $('kap').innerHTML=kapi(z,ilk);
+ $('a-gun').innerHTML=`<b>${f({day:'numeric',month:'long'})}${n?' · '+tl(top):''}</b>Ders ve kiralama için`;
+ metin=`Merhaba, Erciyes planım:\nGün: ${tar}\nNereden: ${ad('ner')}\nSeviye: ${ad('sev')}${ilk?' (ilk kez)':''}\nKişi: ${D.y} yetişkin${D.c?`, ${D.c} çocuk`:''}\nEkipman: ${D.ekp=='yok'?'Kiralamak istiyorum':'Var'}${ilk&&D.ders?`\nDers: ${ad('ders')}`:''}\n${ilk&&D.ders=='yok'?'Kiralama':'Ders ve kiralama'} hakkında bilgi alabilir miyim?`;
+ try{localStorage.setItem('erc-plan',JSON.stringify(D))}catch(e){}
+}
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('f').addEventListener('change',e=>{const t=e.target;if(t.id=='gun'){if(t.value)D.gun=t.value}else if(t.name)D[t.name]=t.value;ciz()});
+$('kisi').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;D[k]=Math.min(20,Math.max(0,D[k]+ +b.dataset.n));ciz()});
+const kopyala=async()=>{try{await navigator.clipboard.writeText(metin);$('dur').style.whiteSpace='';$('dur').textContent='Kopyalandı. Instagram\'da mesaja yapıştırabilirsiniz.'}catch(e){$('dur').style.whiteSpace='pre-line';$('dur').textContent=metin}};
+$('kop').addEventListener('click',kopyala);
+document.querySelectorAll('.yaz').forEach(b=>b.addEventListener('click',()=>{kopyala();window.open('https://ig.me/m/erciyesdaily','_blank','noopener')}));
+hot?.snapshot?.(()=>D);
+const bas=d=>{for(const k in D)if(d&&k in d)D[k]=d[k];ciz()};
+hot?.ready?hot.ready(bas):bas(hot?.data);
+}</script></body></html>

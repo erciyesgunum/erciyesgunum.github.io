@@ -49,6 +49,7 @@ input[type=date]{font:600 16px Inter,system-ui,sans-serif;color:var(--ink);backg
 .kp p{color:var(--soft);font-size:15px;margin:2px 0 12px}.kp ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
 .kp li{display:grid;grid-template-columns:44px minmax(0,1fr) 68px;align-items:center;gap:10px;font-weight:700}.kp li i{display:block;height:14px;border-radius:7px;min-width:14px}.kp li small{font-size:14px;font-weight:600;color:var(--soft);text-align:right;font-variant-numeric:tabular-nums}
 .kp li.dl{grid-template-columns:36px minmax(0,1fr) 62px 74px;gap:8px}.kp li em{font-style:normal;font-size:14px;font-weight:700;display:flex;align-items:center;gap:7px}.kp li em[class]::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 9px 2px var(--c)}.acik{--c:#19c25f}.kpl{--c:#f0333f}
+.kp .ek{margin-bottom:14px}.kp .ek li{grid-template-columns:minmax(0,1fr) 74px;gap:8px}
 .drm{font-size:15px;color:var(--soft)}.drm:empty{display:none}.bgn{display:block;margin-top:10px;min-height:46px;padding:10px 18px;border-radius:13px;border:1.5px solid var(--line);background:var(--field);font-size:15px;color:var(--ink)}
 .Kolay{background:#1f77d0}.Orta{background:#d62f2f}.Zor{background:light-dark(#111,#000);box-shadow:0 0 0 1.5px light-dark(#111,#8fa3bf)}
 .rn{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600;font-size:15px}.rn i{display:inline-block;width:26px;height:12px;border-radius:6px;margin-right:8px;vertical-align:-1px}
@@ -101,10 +102,10 @@ const YUK={'Tekir Kapı':'2.209 m','Develi Kapı':'2.225 m','Hisarcık Kapı':'2
 const FIY={1:[150,125],7:[1000,750],14:[1900,1400],30:[3750,2800]};
 const GID=['08.30','09.30','10.00','10.30','11.00','11.30'],DON=['14.30','15.30','16.00','16.30','17.00','17.30'];
 const K=[
-['Tekir Kapı','Yürüyen bant 09.00–17.30, Tekir Gondol 09.00–17.00',[['13','Kolay','1.650'],['13a','Kolay','920'],['13b','Kolay','1.750'],['12','Orta','2.119']]],
+['Tekir Kapı','Yürüyen bant 09.00–17.30, Tekir Gondol 09.00–17.00, kızak alanı var',[['13','Kolay','1.650'],['13a','Kolay','920'],['13b','Kolay','1.750'],['12','Orta','2.119']]],
 ['Develi Kapı','Yürüyen bant 09.00–16.30, eğitim pisti var',[['16','Kolay','1.245'],['16a','Kolay','1.360'],['16b','Kolay','1.500'],['16c','Kolay','1.150'],['19','Kolay','1.500'],['19a','Kolay','1.150'],['19b','Kolay','750'],['15','Orta','2.370'],['15a','Orta','1.100'],['15b','Orta','2.250'],['15c','Orta','1.700']]],
-['Hisarcık Kapı','Yürüyen bant 09.00–16.30, eğitim pisti: 11a',[['11a','Kolay','640'],['6','Kolay','1.281'],['6a','Kolay','673'],['7','Kolay','2.882'],['10a','Kolay',''],['11','Kolay','2.075'],['7a','Orta','346'],['9','Orta','2.425'],['10','Orta','1.050'],['18a','Orta','1.930'],['8','Zor','1.510'],['14','Zor','4.210'],['14a','Zor','1.050'],['17','Zor','1.860'],['18','Zor','1.170']]],
-['Hacılar Kapı','Yürüyen bant 09.00–17.30, Lifos Gondol 09.00–16.30',[['3','Kolay','2.514'],['5','Kolay','2.561'],['1b','Orta','2.673'],['2','Orta','2.665'],['2a','Orta','1.227'],['2b','Orta','990'],['3a','Orta','807'],['3b','Orta','450'],['4','Orta','2.624'],['1','Zor','2.465']]]];
+['Hisarcık Kapı','Yürüyen bant 09.00–16.30, eğitim pisti: 11a, kızak alanı var',[['11a','Kolay','640'],['6','Kolay','1.281'],['6a','Kolay','673'],['7','Kolay','2.882'],['10a','Kolay',''],['11','Kolay','2.075'],['7a','Orta','346'],['9','Orta','2.425'],['10','Orta','1.050'],['18a','Orta','1.930'],['8','Zor','1.510'],['14','Zor','4.210'],['14a','Zor','1.050'],['17','Zor','1.860'],['18','Zor','1.170']]],
+['Hacılar Kapı','Yürüyen bant 09.00–17.30, Lifos Gondol 09.00–16.30, kızak alanı var',[['3','Kolay','2.514'],['5','Kolay','2.561'],['1b','Orta','2.673'],['2','Orta','2.665'],['2a','Orta','1.227'],['2b','Orta','990'],['3a','Orta','807'],['3b','Orta','450'],['4','Orta','2.624'],['1','Zor','2.465']]]];
 const LK=[['Açık pistler ve teleferikler','/pist-ve-teleferik-bilgisi'],['Hava ve yol durumu','/hava-durumu'],['Canlı kameralar','https://tv.kayseri.bel.tr/erciyes.php']];
 const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-'),ek=n=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()+n);return d};
 const cmt=()=>iso(ek((6-new Date().getDay()+7)%7));
@@ -117,7 +118,8 @@ $('kisi').innerHTML=[['y','Yetişkin','13 yaş ve üzeri'],['c','Çocuk','0–12
 $('lk').innerHTML=LK.map(([t,u])=>`<a target="_blank" rel="noopener" href="${u[0]=='/'?R+u:u}">${t}<span aria-hidden="true">↗</span></a>`).join('');
 const tab=(b,r)=>`<table><thead><tr>${b.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</tbody></table>`,saat=a=>`<div class="sa">${a.map(x=>`<i>${x}</i>`).join('')}</div>`;
 let DR=null;const say=m=>+m.replace('.',''),pist=(l,I)=>`<ul>${l.map(([no,s,m])=>`<li title="${s}"${I?' class="dl"':''}>${no}<i class="${s}" style="width:${m?say(m)/42.1:4}%"></i><small>${m?m+' m':'–'}</small>${I?(no in DR.pist?`<em class="${DR.pist[no]?'acik':'kpl'}">${DR.pist[no]?'Açık':'Kapalı'}</em>`:'<em></em>'):''}</li>`).join('')}</ul>`;
-const kapi=(z,ilk,I)=>K.map(([a,b,p])=>`<div class="kp"><div class="kh"><h3>${a}</h3><b>Rakım ${YUK[a]}</b></div><p>${b}</p>${ilk?'<p style="margin-bottom:8px"><b>Alıştıktan sonra:</b></p>':''}${pist(p.filter(x=>!z||z.includes(x[1])),I&&DR)}</div>`).join('');
+const ekl=a=>{const d=DR&&DR.diger&&DR.diger[a.replace(' Kapı','')];return d&&Object.keys(d).length?`<ul class="ek">${Object.entries(d).map(([t,v])=>`<li>${t}<em class="${v?'acik':'kpl'}">${v?'Açık':'Kapalı'}</em></li>`).join('')}</ul>`:''};
+const kapi=(z,ilk,I)=>K.map(([a,b,p])=>`<div class="kp"><div class="kh"><h3>${a}</h3><b>Rakım ${YUK[a]}</b></div><p>${b}</p>${I?ekl(a):''}${ilk?'<p style="margin-bottom:8px"><b>Alıştıktan sonra:</b></p>':''}${pist(p.filter(x=>!z||z.includes(x[1])),I&&DR)}</div>`).join('');
 const RP=`<a target="_blank" rel="noopener" href="${R}/pist-ve-teleferik-bilgisi">resmî siteden</a>`;
 const drm=()=>DR===null?'':!DR?`Bugünün açık pist bilgisi şu an alınamıyor. İsterseniz ${RP} bakabilirsiniz.`:`Açık ve kapalı bilgisi bugüne ait, ${RP} saat ${new Date(DR.zaman).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'}).replace(':','.')} itibarıyla alındı.`;
 const PEN={
